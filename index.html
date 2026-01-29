@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        background-color: black;
+        color: white;
+    }
+    .container{
+        width: 800px;
+        height: 700px;
+    }
+    .top{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px;
+    }
+    .left{
+        display: flex;
+        align-items: center;
+    }
+    .center{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .text{
+        width: 730px !important;
+        height: 100px !important;
+        background-color: hsl(220,100%,15%);
+        color: white;
+    }
+    .rows{
+        display: flex;
+        align-items: start;
+        width: 730px;
+    }
+    .end{
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        margin-top: 40px;
+    }
+</style>
+<body>
+    <div class="container">
+        <div class="top">
+            <div class="left">
+                <img style="width: 40px;" src="logo.png">
+                <h1>Character Counter</h1>
+            </div>
+            <div class="right">
+                <button>D</button>
+            </div>
+        </div>
+
+        <div class="center">
+            <h1>Analyze your text<br> in real-time</h1>
+            <input class="text" type="text" placeholder="write smth here...">
+            <div class="rows">
+            <div class="row">
+                <input type="checkbox">
+                <span>Smth is written here</span>
+            </div>
+            <div class="row">
+                <input type="checkbox">
+                <span>Smth is written here</span>
+            </div>
+            </div>
+        </div>
+
+        <div class="end">
+            <div style="background-color: hsl(274, 92%, 81%); width: 200px; padding: 15px; border-radius: 15px; color: black;" class="box">
+                <h1 class="box1">000</h1>
+                <span>Total Characters</span>
+            </div>
+            <div style="background-color: hsl(38, 100%, 50%); width: 200px; padding: 15px; border-radius: 15px; color: black;" class="box">
+                <h1 class="box2">000</h1>
+                <span>Word Count</span>
+            </div>
+            <div style="background-color: hsl(15, 100%, 67%); width: 200px; padding: 15px; border-radius: 15px; color: black;" class="box">
+                <h1 class="box3">000</h1>
+                <span>Sentence Count</span>
+            </div>
+        </div>
+    </div>
+    <script>
+        const input = document.querySelector(".text");
+        const character = document.querySelector(".box1");
+        const word = document.querySelector(".box2");
+        const sentence = document.querySelector(".box3");
+
+        input.addEventListener("input", function(){
+            text = input.value;
+            character.textContent = text.length;
+
+            let sentences = 0;
+            for(let i = 0; i < text.length; i++){
+                if(text[i] === "." ||text[i] === "?" ||text[i] === "!"){
+                    sentences++;
+                }
+            } 
+            sentence.textContent = sentences;
+
+            let wordCount = 0;
+            for(let i = 0; i < text.length; i++){
+                if (text[i] === " "){
+                    wordCount++;
+                }
+            }
+            if (text.length>0){
+                wordCount++;
+            }
+            word.textContent = wordCount;
+        });
+    </script>
+</body>
+</html>
